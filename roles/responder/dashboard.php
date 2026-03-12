@@ -5,7 +5,7 @@ session_start();
 
 // Check if logged in as responder
 if (!isset($_SESSION['user_id']) || $_SESSION['user_role'] !== 'responder') {
-    header('Location: /local-VitalWear/index.html');
+    header('Location: ../index.php');
     exit;
 }
 

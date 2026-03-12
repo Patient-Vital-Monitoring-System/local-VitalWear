@@ -3,7 +3,7 @@ require_once '../../database/connection.php';
 session_start();
 
 if (!isset($_SESSION['user_id']) || $_SESSION['user_role'] !== 'rescuer') {
-    header('Location: /local-VitalWear/index.html');
+    header('Location: ../index.php');
     exit;
 }
 

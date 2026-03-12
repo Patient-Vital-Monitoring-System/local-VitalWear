@@ -4,7 +4,7 @@ require_once '../../database/connection.php';
 
 // Check if management user is logged in
 if (!isset($_SESSION['user_id']) || $_SESSION['user_role'] !== 'management') {
-    header('Location: /local-VitalWear/index.html');
+    header('Location: ../index.php');
     exit();
 }
 

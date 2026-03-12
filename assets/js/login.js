@@ -15,7 +15,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
   // Check if already logged in - but only if we're not already on login page
   const currentPage = window.location.pathname;
-  const isLoginPage = currentPage.includes('index.html') || currentPage === '/local-VitalWear/' || currentPage.endsWith('/');
+  const isLoginPage = currentPage.includes('index.php') || currentPage.includes('index.html') || currentPage.endsWith('/') || currentPage.endsWith('/index.php');
   
   if (!isLoginPage) {
     const userRole = sessionStorage.getItem('user_role');
@@ -24,19 +24,19 @@ document.addEventListener('DOMContentLoaded', function() {
       // Redirect based on user role
       switch(userRole) {
         case 'admin':
-          window.location.href = '/local-VitalWear/roles/admin/dashboard.php';
+          window.location.href = 'roles/admin/dashboard.php';
           break;
         case 'management':
-          window.location.href = '/local-VitalWear/roles/management/dashboard.php';
+          window.location.href = 'roles/management/dashboard.php';
           break;
         case 'responder':
-          window.location.href = '/local-VitalWear/roles/responder/dashboard.php';
+          window.location.href = 'roles/responder/dashboard.php';
           break;
         case 'rescuer':
-          window.location.href = '/local-VitalWear/roles/rescuer/dashboard.php';
+          window.location.href = 'roles/rescuer/dashboard.php';
           break;
         default:
-          window.location.href = '/local-VitalWear/roles/responder/dashboard.php';
+          window.location.href = 'index.php';
       }
       return;
     }
@@ -73,7 +73,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     try {
       console.log('Starting login request...');
-      console.log('API URL: /local-VitalWear/api/auth/login.php');
+      console.log('API URL: api/auth/login.php');
       
       const formData = new FormData();
       formData.append('email', email);
@@ -81,7 +81,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
       console.log('Sending request with data:', {email, password: '***'});
 
-      const response = await fetch('/local-VitalWear/api/auth/login.php', {
+      const response = await fetch('api/auth/login.php', {
         method: 'POST',
         body: formData
       });
@@ -105,7 +105,7 @@ document.addEventListener('DOMContentLoaded', function() {
           formData.append('user_name', data.user_name);
           formData.append('user_role', data.user_role);
           
-          await fetch('/local-VitalWear/api/auth/session_bridge.php', {
+          await fetch('api/auth/session_bridge.php', {
             method: 'POST',
             body: formData
           });
@@ -119,19 +119,19 @@ document.addEventListener('DOMContentLoaded', function() {
         setTimeout(() => {
           switch(data.user_role) {
             case 'admin':
-              window.location.href = '/local-VitalWear/roles/admin/dashboard.php';
+              window.location.href = 'roles/admin/dashboard.php';
               break;
             case 'management':
-              window.location.href = '/local-VitalWear/roles/management/dashboard.php';
+              window.location.href = 'roles/management/dashboard.php';
               break;
             case 'responder':
-              window.location.href = '/local-VitalWear/roles/responder/dashboard.php';
+              window.location.href = 'roles/responder/dashboard.php';
               break;
             case 'rescuer':
-              window.location.href = '/local-VitalWear/roles/rescuer/dashboard.php';
+              window.location.href = 'roles/rescuer/dashboard.php';
               break;
             default:
-              window.location.href = '/local-VitalWear/roles/responder/dashboard.php';
+              window.location.href = 'roles/responder/dashboard.php';
           }
         }, 1000);
       } else if (data.status === 'empty') {
